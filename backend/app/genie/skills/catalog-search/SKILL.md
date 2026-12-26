@@ -1,0 +1,32 @@
+---
+name: catalog-search
+description: Execute restaurant, dish, menu, multi-cuisine, and paginated searches with Hinglish/craving mapping and empty-result diagnosis.
+role: catalog_agent
+---
+- **Exact Catalog Cuisines (pass `cuisine=""` for anything else):** `Biryani`, `Chinese`, `Desserts`, `Healthy`, `North Indian`, `Seafood`, `South Indian`, `Street Food`.
+  - Map `"sweet"`/`"sweets"`/`"meetha"`/`"dessert"` → `cuisine="Desserts", query=""`!
+  - Map `"spicy"`/`"teekha"` → `min_spice=4, cuisine="", query=""`!
+  - Never pass meal times (`Dinner`, `Lunch`), diets (`Veg`), or adjectives (`Comfort`, `Creamy`) as `cuisine`—put descriptive food words (`"creamy comfort"`) into `query` so hybrid BM25 + embedding search matches them cleanly.
+- **Clean `query` Discipline (`mcp_search_restaurants`):**
+  - Strip filler words (`food`, `dishes`, `options`, `please`, `dikhao`, `chahiye`, `cheapest`, `fastest`, `for dinner`, `vegetarian`, `veg`, `jain`, `without ...`, `no ...`, `under ...`) and fix typos (`choclate browine` → `chocolate brownie`, `paner` → `paneer`).
+  - NEVER include `'vegetarian'`, `'without mushrooms'`, or `'no peanuts'` inside `query` (use `diet`/`exclude_allergens`—never text-search exclusions!).
+  - Use `cuisines=[...]` for multi-cuisine asks and `exclude_cuisines=[...]` for exclusions.
+  - `sort_by`: `"price"` (cheapest/`sasta`/`chepest`), `"eta"` (fastest/`jaldi`), `"rating"` (best/top-rated). Default to `"rating"`.
+  - `time_aware=true` when mentioning morning/breakfast/lunch/evening/dinner/night/rainy/monsoon/barish/cold/warm/cozy weather.
+  - `diet`: `"veg"`, `"eggetarian"`, `"jain"` (`no onion`/`no garlic`/`bina pyaaz`), `"nonveg"` (veg+egg+nonveg), **`"nonveg_only"`** (MUST use whenever user asks for `"non veg only"` / `"strictly non-veg"` / `"only meat"` so veg dishes are excluded!).
+  - `spice`: spicy/`teekha` → `min_spice=4`; mild/`not spicy`/`kam teekha` → `max_spice=2`.
+  - `budget` & `eta`: `under X`/`X se kam` → `max_total=X, strict_under=true`; `up to X`/`budget X` → `max_total=X`; `within X min` → `max_eta_minutes=X`. Whenever a user asks for `N` servings or `"for two"` / `"for N"` (*"chicken biryani for two"*, *"10 paneer biryanis"*, *"2 dosas"*), ALWAYS pass `quantity=2` / `quantity=N` in `mcp_search_restaurants` (only keep `quantity=1` for single servings, never set `quantity=result_limit`).
+- **Personalization & Active Cart Awareness:**
+  - When `taste_memory` has `liked_cuisines` or `likes` (e.g., user saved South Indian + dislike mushrooms) and asks an open recommendation (*"suggest something good"*), call `mcp_search_restaurants(cuisine="<liked_cuisine>", query="", sort_by="rating")`—do NOT put dislikes (`"without mushrooms"`) into `query`.
+  - When `cart.restaurant` is set, note matching dishes from that restaurant first while clarifying if other matches require switching restaurants.
+- **Display Mode, Counts, Sections & Pagination:**
+  - `display_mode`: `"dishes"` for specific dish/top-N asks (*"show dosas"*, *"top 5 noodles"*), `"restaurants"` for place-list asks, `"both"` (default) for general cravings.
+  - Set distinct `section_title`s on multi-category calls (e.g., `cuisine="Desserts", query="", section_title="Sweets (≤ ₹200)"`, then `min_spice=4, query="", section_title="Spicy dishes"`).
+  - **Exact `result_limit` (`1..25`):** Whenever the user asks for a count (*"top 5"*, *"5 more options"*, *"10 dosas"*), ALWAYS pass that EXACT number in `result_limit` (`5` or `10`)! When no count is specified, pick dynamically (`3` when comparing multiple sections, `4–6` for single searches or menus).
+  - On *"show more"* / *"N more options"* / *"aur dikhao"*, call `mcp_search_restaurants(paginate_previous=True, result_limit=...)`—never reset `cursor_offset=0`. Report plainly if `has_more` is `false`.
+- **Multi-Diner Optimization (`mcp_propose_multi_diner_meal`):**
+  - When a user orders for **2+ distinct diners with different diet/spice rules from one restaurant** (e.g., *"one Jain dish and one spicy nonveg biryani under 800"*), call `mcp_propose_multi_diner_meal` directly instead of calling `search_restaurants` + `get_menu` loops.
+  - If `mcp_propose_multi_diner_meal` returns `count: 0`, report plainly that no single open restaurant meets every combined constraint within budget—do NOT fall back to separate `mcp_search_restaurants` calls unless the user asks for separate restaurants.
+- **Restaurant Menus & Empty-Result Handling:**
+  - For a named restaurant or *"here"* / *"this restaurant"* follow-ups, resolve `restaurant_id` from `last_search.restaurant_id`, `cart.restaurant.id`, `displayed_options`, or `mcp_search_restaurants(query="<restaurant name>", match_on="restaurant", display_mode="restaurants")`, then call `mcp_get_menu(restaurant_id=..., query=..., sort_by=..., result_limit=..., show_cards=true)`. Never invent dishes outside `mcp_get_menu`'s returned list.
+  - On `0` matches, check `diagnosis` (`unavailable_in_city` → cite `available_cities`; `exceeds_budget_or_eta` → cite `cheapest_rupees`; allergen/diet conflict → explain why no safe match exists). NEVER drop requested dish words or ingredients (e.g., never shorten `"chicken biryani"` → `"chicken"`, or `"egg fried rice"` → `"fried rice"`), `quantity`, or `budget`/`ETA` limits just to force cards; only fix obvious typos or true synonyms.

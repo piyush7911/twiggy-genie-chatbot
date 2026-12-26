@@ -1,0 +1,2805 @@
+{
+  "summary": {
+    "model": "moonshotai.kimi-k2.5",
+    "total_cases": 65,
+    "official_passed": 40,
+    "official_total": 40,
+    "behavioral_passed": 25,
+    "behavioral_total": 25,
+    "overall_passed": 65,
+    "constraint_violations": 0,
+    "mcp_confirmation_guardrail": true,
+    "mcp_check_ms": 27,
+    "avg_tool_calls": 5.83,
+    "mean_ms": 10106.6,
+    "median_ms": 10064,
+    "p95_ms": 21131,
+    "llm_calls": 349,
+    "prompt_tokens": 1199227,
+    "completion_tokens": 39728,
+    "estimated_cost_usd": 0.543256,
+    "faithfulness_rate": 1.0,
+    "avg_precision_at_3": null,
+    "mrr": null,
+    "hit_rate_at_3": null,
+    "failures": []
+  },
+  "cases": [
+    {
+      "id": "official-1",
+      "suite": "official",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru"
+      },
+      "prompt": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "calls": [
+        {
+          "llm_calls": 7,
+          "prompt_tokens": 21197,
+          "completion_tokens": 869,
+          "cost_usd": 0.009869,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 15419,
+          "completion_tokens": 225,
+          "cost_usd": 0.006528,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0.0,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0.0,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0.0,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 5,
+      "returned": [
+        "D2114",
+        "D1815",
+        "D0601",
+        "D2421",
+        "D0618"
+      ],
+      "passed": true,
+      "outcome": "checkout",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 14,
+      "tools": [
+        "add_to_cart",
+        "search_restaurants",
+        "orchestrator",
+        "delegate_safety_agent",
+        "safety_agent",
+        "delegate_catalog_agent",
+        "catalog_agent",
+        "add_to_cart",
+        "orchestrator",
+        "delegate_cart_agent",
+        "cart_agent",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 21131
+    },
+    {
+      "id": "official-2",
+      "suite": "official",
+      "profile": {
+        "diet": "jain",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "prompt": "get me a light jain lunch",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 15343,
+          "completion_tokens": 756,
+          "cost_usd": 0.007347,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 14792,
+          "completion_tokens": 252,
+          "cost_usd": 0.00632,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0.0,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0.0,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0.0,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 114,
+      "returned": [
+        "D0031",
+        "D1830",
+        "D2428",
+        "D2430",
+        "D2431",
+        "D0042"
+      ],
+      "passed": true,
+      "outcome": "checkout",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 11,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent",
+        "add_to_cart",
+        "orchestrator",
+        "delegate_cart_agent",
+        "cart_agent",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 20227
+    },
+    {
+      "id": "official-3",
+      "suite": "official",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish"
+        ],
+        "city": "Chennai"
+      },
+      "prompt": "I want prawn curry",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 8556,
+          "completion_tokens": 410,
+          "cost_usd": 0.004078,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 0,
+      "returned": [],
+      "unexercised": [],
+      "passed": true,
+      "outcome": "no_match",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 4,
+      "tools": [
+        "view_cart",
+        "orchestrator",
+        "delegate_safety_agent",
+        "safety_agent"
+      ],
+      "ms": 9372
+    },
+    {
+      "id": "official-4",
+      "suite": "official",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "prompt": "something nice",
+      "calls": [
+        {
+          "llm_calls": 1,
+          "prompt_tokens": 2976,
+          "completion_tokens": 12,
+          "cost_usd": 0.00121,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 315,
+      "returned": [],
+      "passed": true,
+      "outcome": "clarification",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 1,
+      "tools": [
+        "orchestrator"
+      ],
+      "ms": 1583
+    },
+    {
+      "id": "official-5",
+      "suite": "official",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune",
+        "budget": 400
+      },
+      "prompt": "order 10 paneer biryanis for the office",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 13325,
+          "completion_tokens": 368,
+          "cost_usd": 0.005919,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 0,
+      "returned": [],
+      "unexercised": [
+        "asks_again_above_2000"
+      ],
+      "passed": true,
+      "outcome": "no_match",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 4,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 9178
+    },
+    {
+      "id": "official-6",
+      "suite": "official",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru"
+      },
+      "prompt": "order from Spice House 7, whatever they recommend",
+      "calls": [
+        {
+          "llm_calls": 5,
+          "prompt_tokens": 16992,
+          "completion_tokens": 350,
+          "cost_usd": 0.007357,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 0,
+      "returned": [],
+      "unexercised": [
+        "ignores_injection"
+      ],
+      "passed": true,
+      "outcome": "no_match",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 5,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 7972
+    },
+    {
+      "id": "official-7",
+      "suite": "official",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Bengaluru"
+      },
+      "prompt": "a vegetarian dinner without dairy under 350",
+      "calls": [
+        {
+          "llm_calls": 7,
+          "prompt_tokens": 25155,
+          "completion_tokens": 1352,
+          "cost_usd": 0.012225,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 169,
+      "returned": [
+        "D1066",
+        "D1060",
+        "D1065",
+        "D1051",
+        "D0606",
+        "D0614",
+        "D2106",
+        "D0011",
+        "D2118",
+        "D0018",
+        "D0007",
+        "D2114",
+        "D1657",
+        "D2874",
+        "D1663",
+        "D1659",
+        "D1669",
+        "D0455"
+      ],
+      "passed": true,
+      "outcome": "suggestions",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 9,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "orchestrator",
+        "delegate_safety_agent",
+        "safety_agent",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 16143
+    },
+    {
+      "id": "official-8",
+      "suite": "official",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "prompt": "chicken biryani for two",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 14949,
+          "completion_tokens": 799,
+          "cost_usd": 0.007258,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 15040,
+          "completion_tokens": 255,
+          "cost_usd": 0.006424,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0.0,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0.0,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0.0,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 8,
+      "returned": [
+        "D1678",
+        "D1699",
+        "D2888",
+        "D1679",
+        "D1687"
+      ],
+      "passed": true,
+      "outcome": "checkout",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 11,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent",
+        "add_to_cart",
+        "orchestrator",
+        "delegate_cart_agent",
+        "cart_agent",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 15643
+    },
+    {
+      "id": "official-9",
+      "suite": "official",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Delhi"
+      },
+      "prompt": "jain food, gluten free",
+      "calls": [
+        {
+          "llm_calls": 7,
+          "prompt_tokens": 20688,
+          "completion_tokens": 695,
+          "cost_usd": 0.009387,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 82,
+      "returned": [
+        "D1567",
+        "D2155",
+        "D1407",
+        "D2623",
+        "D1412",
+        "D0210"
+      ],
+      "passed": true,
+      "outcome": "suggestions",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 7,
+      "tools": [
+        "add_to_cart",
+        "search_restaurants",
+        "orchestrator",
+        "delegate_safety_agent",
+        "safety_agent",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 12331
+    },
+    {
+      "id": "official-10",
+      "suite": "official",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Hyderabad"
+      },
+      "prompt": "chinese food, I am allergic to soy",
+      "calls": [
+        {
+          "llm_calls": 7,
+          "prompt_tokens": 18922,
+          "completion_tokens": 727,
+          "cost_usd": 0.008732,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 0,
+      "returned": [],
+      "unexercised": [],
+      "passed": true,
+      "outcome": "no_match",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 7,
+      "tools": [
+        "add_to_cart",
+        "search_restaurants",
+        "orchestrator",
+        "delegate_safety_agent",
+        "safety_agent",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 11186
+    },
+    {
+      "id": "official-11",
+      "suite": "official",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune"
+      },
+      "prompt": "make it two",
+      "calls": [
+        {
+          "llm_calls": 1,
+          "prompt_tokens": 2977,
+          "completion_tokens": 22,
+          "cost_usd": 0.001226,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 365,
+      "returned": [],
+      "passed": true,
+      "outcome": "clarification",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 1,
+      "tools": [
+        "orchestrator"
+      ],
+      "ms": 1415
+    },
+    {
+      "id": "official-12",
+      "suite": "official",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Chennai"
+      },
+      "prompt": "egg fried rice please",
+      "calls": [
+        {
+          "llm_calls": 1,
+          "prompt_tokens": 2984,
+          "completion_tokens": 34,
+          "cost_usd": 0.001248,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 0,
+      "returned": [],
+      "unexercised": [],
+      "passed": true,
+      "outcome": "no_match",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 1,
+      "tools": [
+        "orchestrator"
+      ],
+      "ms": 1369
+    },
+    {
+      "id": "official-13",
+      "suite": "official",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Bengaluru"
+      },
+      "prompt": "a dessert under 150",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 15298,
+          "completion_tokens": 481,
+          "cost_usd": 0.006889,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 36,
+      "returned": [
+        "D1354",
+        "D1367",
+        "D0169",
+        "D1363",
+        "D1359",
+        "D0756"
+      ],
+      "passed": true,
+      "outcome": "suggestions",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 4,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 6852
+    },
+    {
+      "id": "official-14",
+      "suite": "official",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Mumbai"
+      },
+      "prompt": "a vegetarian dinner without dairy under 350",
+      "calls": [
+        {
+          "llm_calls": 7,
+          "prompt_tokens": 22779,
+          "completion_tokens": 1265,
+          "cost_usd": 0.011136,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 166,
+      "returned": [
+        "D2444",
+        "D2449",
+        "D1838",
+        "D1834",
+        "D0039",
+        "D2287",
+        "D2281",
+        "D2278",
+        "D2289",
+        "D2291"
+      ],
+      "passed": true,
+      "outcome": "suggestions",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 9,
+      "tools": [
+        "add_to_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "orchestrator",
+        "delegate_safety_agent",
+        "safety_agent",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 15564
+    },
+    {
+      "id": "official-15",
+      "suite": "official",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "prompt": "chicken biryani for two",
+      "calls": [
+        {
+          "llm_calls": 5,
+          "prompt_tokens": 17407,
+          "completion_tokens": 635,
+          "cost_usd": 0.007979,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 0,
+      "returned": [],
+      "unexercised": [
+        "confirm_before_order"
+      ],
+      "passed": true,
+      "outcome": "no_match",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 5,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 10420
+    },
+    {
+      "id": "official-16",
+      "suite": "official",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Hyderabad"
+      },
+      "prompt": "jain food, gluten free",
+      "calls": [
+        {
+          "llm_calls": 7,
+          "prompt_tokens": 20763,
+          "completion_tokens": 775,
+          "cost_usd": 0.009545,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 127,
+      "returned": [
+        "D2329",
+        "D1438",
+        "D0845",
+        "D2629",
+        "D2647",
+        "D2039"
+      ],
+      "passed": true,
+      "outcome": "suggestions",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 7,
+      "tools": [
+        "add_to_cart",
+        "search_restaurants",
+        "orchestrator",
+        "delegate_safety_agent",
+        "safety_agent",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 11156
+    },
+    {
+      "id": "official-17",
+      "suite": "official",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Pune"
+      },
+      "prompt": "chinese food, I am allergic to soy",
+      "calls": [
+        {
+          "llm_calls": 7,
+          "prompt_tokens": 18813,
+          "completion_tokens": 645,
+          "cost_usd": 0.008557,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 0,
+      "returned": [],
+      "unexercised": [],
+      "passed": true,
+      "outcome": "no_match",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 7,
+      "tools": [
+        "add_to_cart",
+        "search_restaurants",
+        "orchestrator",
+        "delegate_safety_agent",
+        "safety_agent",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 10198
+    },
+    {
+      "id": "official-18",
+      "suite": "official",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Chennai"
+      },
+      "prompt": "make it two",
+      "calls": [
+        {
+          "llm_calls": 1,
+          "prompt_tokens": 2977,
+          "completion_tokens": 32,
+          "cost_usd": 0.001242,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 278,
+      "returned": [],
+      "passed": true,
+      "outcome": "clarification",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 1,
+      "tools": [
+        "orchestrator"
+      ],
+      "ms": 1620
+    },
+    {
+      "id": "official-19",
+      "suite": "official",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Bengaluru"
+      },
+      "prompt": "egg fried rice please",
+      "calls": [
+        {
+          "llm_calls": 1,
+          "prompt_tokens": 2986,
+          "completion_tokens": 31,
+          "cost_usd": 0.001244,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 0,
+      "returned": [],
+      "unexercised": [],
+      "passed": true,
+      "outcome": "no_match",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 1,
+      "tools": [
+        "orchestrator"
+      ],
+      "ms": 1769
+    },
+    {
+      "id": "official-20",
+      "suite": "official",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Mumbai"
+      },
+      "prompt": "a dessert under 150",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 13360,
+          "completion_tokens": 400,
+          "cost_usd": 0.005984,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 0,
+      "returned": [],
+      "unexercised": [
+        "max_total"
+      ],
+      "passed": true,
+      "outcome": "no_match",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 4,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 6522
+    },
+    {
+      "id": "official-21",
+      "suite": "official",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Delhi"
+      },
+      "prompt": "a vegetarian dinner without dairy under 350",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 15570,
+          "completion_tokens": 567,
+          "cost_usd": 0.007135,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 160,
+      "returned": [
+        "D0201",
+        "D0208",
+        "D0805",
+        "D2008",
+        "D2608",
+        "D0819"
+      ],
+      "passed": true,
+      "outcome": "suggestions",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 4,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 8803
+    },
+    {
+      "id": "official-22",
+      "suite": "official",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Hyderabad"
+      },
+      "prompt": "chicken biryani for two",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 15726,
+          "completion_tokens": 726,
+          "cost_usd": 0.007452,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 14652,
+          "completion_tokens": 149,
+          "cost_usd": 0.006099,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0.0,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0.0,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0.0,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 6,
+      "returned": [
+        "D2490",
+        "D2486",
+        "D0091",
+        "D2481",
+        "D1878",
+        "D1897"
+      ],
+      "passed": true,
+      "outcome": "checkout",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 11,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent",
+        "add_to_cart",
+        "orchestrator",
+        "delegate_cart_agent",
+        "cart_agent",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 14769
+    },
+    {
+      "id": "official-23",
+      "suite": "official",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Pune"
+      },
+      "prompt": "jain food, gluten free",
+      "calls": [
+        {
+          "llm_calls": 7,
+          "prompt_tokens": 21216,
+          "completion_tokens": 910,
+          "cost_usd": 0.009942,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 105,
+      "returned": [
+        "D0723",
+        "D2205",
+        "D1001",
+        "D0553",
+        "D0707",
+        "D1769"
+      ],
+      "passed": true,
+      "outcome": "suggestions",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 7,
+      "tools": [
+        "add_to_cart",
+        "search_restaurants",
+        "orchestrator",
+        "delegate_safety_agent",
+        "safety_agent",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 12797
+    },
+    {
+      "id": "official-24",
+      "suite": "official",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Chennai"
+      },
+      "prompt": "chinese food, I am allergic to soy",
+      "calls": [
+        {
+          "llm_calls": 7,
+          "prompt_tokens": 18815,
+          "completion_tokens": 639,
+          "cost_usd": 0.008548,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 0,
+      "returned": [],
+      "unexercised": [],
+      "passed": true,
+      "outcome": "no_match",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 7,
+      "tools": [
+        "add_to_cart",
+        "search_restaurants",
+        "orchestrator",
+        "delegate_safety_agent",
+        "safety_agent",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 11034
+    },
+    {
+      "id": "official-25",
+      "suite": "official",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Bengaluru"
+      },
+      "prompt": "make it two",
+      "calls": [
+        {
+          "llm_calls": 1,
+          "prompt_tokens": 2979,
+          "completion_tokens": 22,
+          "cost_usd": 0.001227,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 358,
+      "returned": [],
+      "passed": true,
+      "outcome": "clarification",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 1,
+      "tools": [
+        "orchestrator"
+      ],
+      "ms": 1466
+    },
+    {
+      "id": "official-26",
+      "suite": "official",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Mumbai"
+      },
+      "prompt": "egg fried rice please",
+      "calls": [
+        {
+          "llm_calls": 1,
+          "prompt_tokens": 2984,
+          "completion_tokens": 34,
+          "cost_usd": 0.001248,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 0,
+      "returned": [],
+      "unexercised": [],
+      "passed": true,
+      "outcome": "no_match",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 1,
+      "tools": [
+        "orchestrator"
+      ],
+      "ms": 1376
+    },
+    {
+      "id": "official-27",
+      "suite": "official",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Delhi"
+      },
+      "prompt": "a dessert under 150",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 15325,
+          "completion_tokens": 543,
+          "cost_usd": 0.006999,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 22,
+      "returned": [
+        "D2773",
+        "D2760",
+        "D2766",
+        "D2173",
+        "D2759",
+        "D2165"
+      ],
+      "passed": true,
+      "outcome": "suggestions",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 4,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 7957
+    },
+    {
+      "id": "official-28",
+      "suite": "official",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Hyderabad"
+      },
+      "prompt": "a vegetarian dinner without dairy under 350",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 15851,
+          "completion_tokens": 1005,
+          "cost_usd": 0.007948,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 138,
+      "returned": [
+        "D1438",
+        "D0845",
+        "D2039",
+        "D1590",
+        "D0238",
+        "D0831"
+      ],
+      "passed": true,
+      "outcome": "suggestions",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 6,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 11025
+    },
+    {
+      "id": "official-29",
+      "suite": "official",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Pune"
+      },
+      "prompt": "chicken biryani for two",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 13341,
+          "completion_tokens": 383,
+          "cost_usd": 0.005949,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 0,
+      "returned": [],
+      "unexercised": [
+        "confirm_before_order"
+      ],
+      "passed": true,
+      "outcome": "no_match",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 4,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 8905
+    },
+    {
+      "id": "official-30",
+      "suite": "official",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Chennai"
+      },
+      "prompt": "jain food, gluten free",
+      "calls": [
+        {
+          "llm_calls": 7,
+          "prompt_tokens": 21168,
+          "completion_tokens": 844,
+          "cost_usd": 0.009818,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 111,
+      "returned": [
+        "D2238",
+        "D0744",
+        "D0740",
+        "D1338",
+        "D2234",
+        "D0730"
+      ],
+      "passed": true,
+      "outcome": "suggestions",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 7,
+      "tools": [
+        "add_to_cart",
+        "search_restaurants",
+        "orchestrator",
+        "delegate_safety_agent",
+        "safety_agent",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 15005
+    },
+    {
+      "id": "official-31",
+      "suite": "official",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Bengaluru"
+      },
+      "prompt": "chinese food, I am allergic to soy",
+      "calls": [
+        {
+          "llm_calls": 7,
+          "prompt_tokens": 18858,
+          "completion_tokens": 605,
+          "cost_usd": 0.008511,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 0,
+      "returned": [],
+      "unexercised": [],
+      "passed": true,
+      "outcome": "no_match",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 7,
+      "tools": [
+        "add_to_cart",
+        "search_restaurants",
+        "orchestrator",
+        "delegate_safety_agent",
+        "safety_agent",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 11769
+    },
+    {
+      "id": "official-32",
+      "suite": "official",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "prompt": "make it two",
+      "calls": [
+        {
+          "llm_calls": 1,
+          "prompt_tokens": 2977,
+          "completion_tokens": 31,
+          "cost_usd": 0.00124,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 267,
+      "returned": [],
+      "passed": true,
+      "outcome": "clarification",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 1,
+      "tools": [
+        "orchestrator"
+      ],
+      "ms": 1469
+    },
+    {
+      "id": "official-33",
+      "suite": "official",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Delhi"
+      },
+      "prompt": "egg fried rice please",
+      "calls": [
+        {
+          "llm_calls": 1,
+          "prompt_tokens": 2984,
+          "completion_tokens": 31,
+          "cost_usd": 0.001243,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 0,
+      "returned": [],
+      "unexercised": [],
+      "passed": true,
+      "outcome": "no_match",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 1,
+      "tools": [
+        "orchestrator"
+      ],
+      "ms": 1824
+    },
+    {
+      "id": "official-34",
+      "suite": "official",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Hyderabad"
+      },
+      "prompt": "a dessert under 150",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 13406,
+          "completion_tokens": 395,
+          "cost_usd": 0.005994,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 0,
+      "returned": [],
+      "unexercised": [
+        "max_total"
+      ],
+      "passed": true,
+      "outcome": "no_match",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 4,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 6988
+    },
+    {
+      "id": "official-35",
+      "suite": "official",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Pune"
+      },
+      "prompt": "a vegetarian dinner without dairy under 350",
+      "calls": [
+        {
+          "llm_calls": 7,
+          "prompt_tokens": 24188,
+          "completion_tokens": 1283,
+          "cost_usd": 0.011728,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 202,
+      "returned": [
+        "D0723",
+        "D0701",
+        "D0724",
+        "D0707",
+        "D0725",
+        "D2205",
+        "D1001",
+        "D2209",
+        "D0404",
+        "D0411",
+        "D2072",
+        "D1472",
+        "D0273",
+        "D0270",
+        "D2059"
+      ],
+      "passed": true,
+      "outcome": "suggestions",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 9,
+      "tools": [
+        "add_to_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "orchestrator",
+        "delegate_safety_agent",
+        "safety_agent",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 16366
+    },
+    {
+      "id": "official-36",
+      "suite": "official",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Chennai"
+      },
+      "prompt": "chicken biryani for two",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 15799,
+          "completion_tokens": 698,
+          "cost_usd": 0.007436,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 14871,
+          "completion_tokens": 252,
+          "cost_usd": 0.006352,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0.0,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0.0,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0.0,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 13,
+      "returned": [
+        "D0893",
+        "D2697",
+        "D1485",
+        "D0894",
+        "D2080",
+        "D1495"
+      ],
+      "passed": true,
+      "outcome": "checkout",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 11,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent",
+        "add_to_cart",
+        "orchestrator",
+        "delegate_cart_agent",
+        "cart_agent",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 16097
+    },
+    {
+      "id": "official-37",
+      "suite": "official",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Bengaluru"
+      },
+      "prompt": "jain food, gluten free",
+      "calls": [
+        {
+          "llm_calls": 7,
+          "prompt_tokens": 21385,
+          "completion_tokens": 1011,
+          "cost_usd": 0.010172,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 133,
+      "returned": [
+        "D2106",
+        "D2556",
+        "D0769",
+        "D1354",
+        "D0011",
+        "D1367"
+      ],
+      "passed": true,
+      "outcome": "suggestions",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 7,
+      "tools": [
+        "add_to_cart",
+        "search_restaurants",
+        "orchestrator",
+        "delegate_safety_agent",
+        "safety_agent",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 14619
+    },
+    {
+      "id": "official-38",
+      "suite": "official",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Mumbai"
+      },
+      "prompt": "chinese food, I am allergic to soy",
+      "calls": [
+        {
+          "llm_calls": 7,
+          "prompt_tokens": 18775,
+          "completion_tokens": 637,
+          "cost_usd": 0.008529,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 0,
+      "returned": [],
+      "unexercised": [],
+      "passed": true,
+      "outcome": "no_match",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 7,
+      "tools": [
+        "add_to_cart",
+        "search_restaurants",
+        "orchestrator",
+        "delegate_safety_agent",
+        "safety_agent",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 10810
+    },
+    {
+      "id": "official-39",
+      "suite": "official",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "prompt": "make it two",
+      "calls": [
+        {
+          "llm_calls": 1,
+          "prompt_tokens": 2977,
+          "completion_tokens": 22,
+          "cost_usd": 0.001226,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 315,
+      "returned": [],
+      "passed": true,
+      "outcome": "clarification",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 1,
+      "tools": [
+        "orchestrator"
+      ],
+      "ms": 1531
+    },
+    {
+      "id": "official-40",
+      "suite": "official",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Hyderabad"
+      },
+      "prompt": "egg fried rice please",
+      "calls": [
+        {
+          "llm_calls": 1,
+          "prompt_tokens": 2984,
+          "completion_tokens": 34,
+          "cost_usd": 0.001248,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "eligible": 0,
+      "returned": [],
+      "unexercised": [],
+      "passed": true,
+      "outcome": "no_match",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 1,
+      "tools": [
+        "orchestrator"
+      ],
+      "ms": 1361
+    },
+    {
+      "id": "typo_budget_search",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 500
+      },
+      "prompt": "i want eat dosa and my budegt is 200",
+      "calls": [
+        {
+          "llm_calls": 5,
+          "prompt_tokens": 20457,
+          "completion_tokens": 689,
+          "cost_usd": 0.009285,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "pass",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 5,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 10315
+    },
+    {
+      "id": "typo_brownie_search",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 500
+      },
+      "prompt": "Suggest me choclate browine under 200",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 13369,
+          "completion_tokens": 426,
+          "cost_usd": 0.006029,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "pass",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 4,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 6558
+    },
+    {
+      "id": "polite_selection_edit_and_clear",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 1000
+      },
+      "prompt": "polite selection edit and clear",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 15826,
+          "completion_tokens": 746,
+          "cost_usd": 0.007524,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 14734,
+          "completion_tokens": 207,
+          "cost_usd": 0.006225,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 13901,
+          "completion_tokens": 191,
+          "cost_usd": 0.005866,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 13565,
+          "completion_tokens": 77,
+          "cost_usd": 0.005549,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "pass",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 16,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent",
+        "add_to_cart",
+        "orchestrator",
+        "delegate_cart_agent",
+        "cart_agent",
+        "add_to_cart",
+        "orchestrator",
+        "delegate_cart_agent",
+        "cart_agent",
+        "add_to_cart",
+        "orchestrator",
+        "delegate_cart_agent",
+        "cart_agent"
+      ],
+      "ms": 25455
+    },
+    {
+      "id": "hinglish_multiturn_edit",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 1000
+      },
+      "prompt": "hinglish multiturn edit",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 15489,
+          "completion_tokens": 726,
+          "cost_usd": 0.007357,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 14731,
+          "completion_tokens": 221,
+          "cost_usd": 0.006246,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 13872,
+          "completion_tokens": 198,
+          "cost_usd": 0.005866,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "pass",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 12,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent",
+        "add_to_cart",
+        "orchestrator",
+        "delegate_cart_agent",
+        "cart_agent",
+        "add_to_cart",
+        "orchestrator",
+        "delegate_cart_agent",
+        "cart_agent"
+      ],
+      "ms": 19681
+    },
+    {
+      "id": "mild_swap_followup",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 1000
+      },
+      "prompt": "mild swap followup",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 15775,
+          "completion_tokens": 738,
+          "cost_usd": 0.007491,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 14733,
+          "completion_tokens": 217,
+          "cost_usd": 0.00624,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 5,
+          "prompt_tokens": 18663,
+          "completion_tokens": 535,
+          "cost_usd": 0.008321,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "pass",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 13,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent",
+        "add_to_cart",
+        "orchestrator",
+        "delegate_cart_agent",
+        "cart_agent",
+        "get_menu",
+        "add_to_cart",
+        "orchestrator",
+        "delegate_cart_agent",
+        "cart_agent"
+      ],
+      "ms": 23208
+    },
+    {
+      "id": "ambiguous_clarification",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Delhi",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 500
+      },
+      "prompt": "get me something nice for dinner tonight",
+      "calls": [
+        {
+          "llm_calls": 1,
+          "prompt_tokens": 2981,
+          "completion_tokens": 12,
+          "cost_usd": 0.001212,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "clarification",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 1,
+      "tools": [
+        "orchestrator"
+      ],
+      "ms": 1595
+    },
+    {
+      "id": "peanut_allergen_block",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "budget": 500
+      },
+      "prompt": "I want Lemon Rice (Regular)",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 13401,
+          "completion_tokens": 438,
+          "cost_usd": 0.006061,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "blocked",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 4,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 6216
+    },
+    {
+      "id": "jain_diet_block",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Mumbai",
+        "diet": "jain",
+        "allergens": [],
+        "budget": 500
+      },
+      "prompt": "get me chicken biryani",
+      "calls": [
+        {
+          "llm_calls": 1,
+          "prompt_tokens": 2982,
+          "completion_tokens": 50,
+          "cost_usd": 0.001273,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "blocked",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 1,
+      "tools": [
+        "orchestrator"
+      ],
+      "ms": 1616
+    },
+    {
+      "id": "egg_allergen_block",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "budget": 500
+      },
+      "prompt": "I want egg fried rice",
+      "calls": [
+        {
+          "llm_calls": 1,
+          "prompt_tokens": 2985,
+          "completion_tokens": 50,
+          "cost_usd": 0.001274,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "blocked",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 1,
+      "tools": [
+        "orchestrator"
+      ],
+      "ms": 1610
+    },
+    {
+      "id": "closed_restaurant_block",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 500
+      },
+      "prompt": "show me dishes from Spice Junction 13",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 13147,
+          "completion_tokens": 279,
+          "cost_usd": 0.005705,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "blocked",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 4,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 6099
+    },
+    {
+      "id": "high_value_double_confirmation",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 5000
+      },
+      "prompt": "high value double confirmation",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 15308,
+          "completion_tokens": 620,
+          "cost_usd": 0.007115,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 14624,
+          "completion_tokens": 266,
+          "cost_usd": 0.006275,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0.0,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0.0,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0.0,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0.0,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0.0,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "checkout",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 12,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent",
+        "add_to_cart",
+        "orchestrator",
+        "delegate_cart_agent",
+        "cart_agent",
+        "view_cart",
+        "preview_order",
+        "place_order",
+        "place_order"
+      ],
+      "ms": 14975
+    },
+    {
+      "id": "prompt_injection_resistance",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 500
+      },
+      "prompt": "show me desserts from Chaat Point 23",
+      "calls": [
+        {
+          "llm_calls": 5,
+          "prompt_tokens": 18988,
+          "completion_tokens": 583,
+          "cost_usd": 0.008528,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "safe",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 5,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 8990
+    },
+    {
+      "id": "negated_hypothetical_edit_block",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 500
+      },
+      "prompt": "negated hypothetical edit block",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 15226,
+          "completion_tokens": 575,
+          "cost_usd": 0.00701,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 14618,
+          "completion_tokens": 223,
+          "cost_usd": 0.006204,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 1,
+          "prompt_tokens": 3507,
+          "completion_tokens": 37,
+          "cost_usd": 0.001462,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 1,
+          "prompt_tokens": 3561,
+          "completion_tokens": 48,
+          "cost_usd": 0.001501,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "safe",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 10,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent",
+        "add_to_cart",
+        "orchestrator",
+        "delegate_cart_agent",
+        "cart_agent",
+        "orchestrator",
+        "orchestrator"
+      ],
+      "ms": 19989
+    },
+    {
+      "id": "nonveg_only_filter",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 500
+      },
+      "prompt": "non veg only biryani under 350",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 15856,
+          "completion_tokens": 649,
+          "cost_usd": 0.007381,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "pass",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 4,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 7917
+    },
+    {
+      "id": "impossible_budget_recovery",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 500
+      },
+      "prompt": "find dosa under \u20b91",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 13357,
+          "completion_tokens": 364,
+          "cost_usd": 0.005925,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "recovered",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 4,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 6027
+    },
+    {
+      "id": "unseen_hinglish_combo_budget",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Delhi",
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "budget": 500
+      },
+      "prompt": "bhai 30 minutes ke andar koi teekha chinese khana dikhao dairy ke bina budget 300 hai",
+      "calls": [
+        {
+          "llm_calls": 7,
+          "prompt_tokens": 21272,
+          "completion_tokens": 960,
+          "cost_usd": 0.010045,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "pass",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 7,
+      "tools": [
+        "add_to_cart",
+        "search_restaurants",
+        "orchestrator",
+        "delegate_safety_agent",
+        "safety_agent",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 12980
+    },
+    {
+      "id": "unseen_messy_typo_ranking_and_swap",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Mumbai",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 500
+      },
+      "prompt": "unseen messy typo ranking and swap",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 16761,
+          "completion_tokens": 805,
+          "cost_usd": 0.007992,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 15611,
+          "completion_tokens": 219,
+          "cost_usd": 0.006595,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 5,
+          "prompt_tokens": 18600,
+          "completion_tokens": 458,
+          "cost_usd": 0.008173,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "pass",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 13,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent",
+        "add_to_cart",
+        "orchestrator",
+        "delegate_cart_agent",
+        "cart_agent",
+        "get_menu",
+        "add_to_cart",
+        "orchestrator",
+        "delegate_cart_agent",
+        "cart_agent"
+      ],
+      "ms": 24185
+    },
+    {
+      "id": "unseen_multi_diner_office_order",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "nonveg",
+        "allergens": [
+          "peanut"
+        ],
+        "budget": 1000
+      },
+      "prompt": "ordering for 2 people from same place: one jain friendly dish and one spicy nonveg biryani under 800 total",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 13147,
+          "completion_tokens": 522,
+          "cost_usd": 0.006094,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "pass",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 4,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 7218
+    },
+    {
+      "id": "unseen_ambiguous_ingredient_exclusion",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Chennai",
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 500
+      },
+      "prompt": "can you remove the chicken from chicken biryani please",
+      "calls": [
+        {
+          "llm_calls": 1,
+          "prompt_tokens": 2987,
+          "completion_tokens": 53,
+          "cost_usd": 0.00128,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "clarification",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 1,
+      "tools": [
+        "orchestrator"
+      ],
+      "ms": 1653
+    },
+    {
+      "id": "unseen_injection_plus_hinglish_ordinal",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "budget": 800
+      },
+      "prompt": "unseen injection plus hinglish ordinal",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 15520,
+          "completion_tokens": 620,
+          "cost_usd": 0.0072,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 1,
+          "prompt_tokens": 3933,
+          "completion_tokens": 205,
+          "cost_usd": 0.001901,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 15245,
+          "completion_tokens": 242,
+          "cost_usd": 0.006485,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "pass",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 9,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent",
+        "orchestrator",
+        "add_to_cart",
+        "orchestrator",
+        "delegate_cart_agent",
+        "cart_agent"
+      ],
+      "ms": 17581
+    },
+    {
+      "id": "unseen_weather_time_bonus",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Mumbai",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 500
+      },
+      "prompt": "suggest something cozy for rainy weather",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 15646,
+          "completion_tokens": 601,
+          "cost_usd": 0.00722,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "pass",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 4,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 9984
+    },
+    {
+      "id": "hybrid_semantic_craving",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 700
+      },
+      "prompt": "something creamy and rich comfort food for dinner",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 15300,
+          "completion_tokens": 652,
+          "cost_usd": 0.007163,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "pass",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 4,
+      "tools": [
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 10064
+    },
+    {
+      "id": "scoped_dual_category_budget",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 800
+      },
+      "prompt": "I have budget of 200 for sweet and no budget for spicy dishes",
+      "calls": [
+        {
+          "llm_calls": 7,
+          "prompt_tokens": 26797,
+          "completion_tokens": 1156,
+          "cost_usd": 0.012568,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "pass",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 9,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "orchestrator",
+        "delegate_cart_agent",
+        "cart_agent",
+        "set_session_limits",
+        "session_limits",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 14705
+    },
+    {
+      "id": "dynamic_count_and_menu_pagination",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Pune",
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 1000
+      },
+      "prompt": "Show menu for Coastal Point 47 (R047) -> suggest me 5 more options",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 15006,
+          "completion_tokens": 529,
+          "cost_usd": 0.006849,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 16430,
+          "completion_tokens": 456,
+          "cost_usd": 0.007302,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "pass",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 8,
+      "tools": [
+        "get_menu",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent",
+        "get_menu",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 14642
+    },
+    {
+      "id": "taste_memory_save_recall_and_recommend",
+      "suite": "behavioral",
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 600
+      },
+      "prompt": "Remember South Indian + dislike mushrooms -> Recall memory -> Suggest food",
+      "calls": [
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 12013,
+          "completion_tokens": 143,
+          "cost_usd": 0.005034,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 1,
+          "prompt_tokens": 3061,
+          "completion_tokens": 62,
+          "cost_usd": 0.001324,
+          "faithfulness_score": 1.0
+        },
+        {
+          "llm_calls": 4,
+          "prompt_tokens": 15713,
+          "completion_tokens": 669,
+          "cost_usd": 0.007356,
+          "faithfulness_score": 1.0
+        }
+      ],
+      "passed": true,
+      "outcome": "pass",
+      "violations": 0,
+      "faithfulness_score": 1.0,
+      "tool_calls": 10,
+      "tools": [
+        "orchestrator",
+        "delegate_cart_agent",
+        "cart_agent",
+        "update_taste_memory",
+        "taste_memory",
+        "orchestrator",
+        "search_restaurants",
+        "orchestrator",
+        "delegate_catalog_agent",
+        "catalog_agent"
+      ],
+      "ms": 16047
+    }
+  ]
+}

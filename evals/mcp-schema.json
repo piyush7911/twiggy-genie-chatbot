@@ -1,0 +1,2837 @@
+[
+  {
+    "_meta": {
+      "ui": {
+        "resourceUri": "ui://twiggy-genie/app.html"
+      }
+    },
+    "description": "Apply a versioned cart edit. Use restrict for new constraints before editing.",
+    "inputSchema": {
+      "$defs": {
+        "Edit": {
+          "additionalProperties": false,
+          "properties": {
+            "dish_id": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            "operation": {
+              "default": "add",
+              "enum": [
+                "add",
+                "set",
+                "remove",
+                "swap"
+              ],
+              "type": "string"
+            },
+            "quantity": {
+              "default": 1,
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "replace_dish_id": {
+              "anyOf": [
+                {
+                  "maxLength": 128,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "dish_id"
+          ],
+          "title": "Edit",
+          "type": "object"
+        },
+        "Limits": {
+          "additionalProperties": false,
+          "properties": {
+            "deliver_by": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "diet": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "veg",
+                    "jain",
+                    "eggetarian",
+                    "nonveg",
+                    "nonveg_only"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "exclude_allergens": {
+              "default": [],
+              "items": {
+                "maxLength": 256,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "max_eta_minutes": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "max_spice": {
+              "default": 5,
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "max_total": {
+              "anyOf": [
+                {
+                  "maximum": 10000000,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "min_spice": {
+              "default": 0,
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "strict_under": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          "title": "Limits",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "acknowledge_switch": {
+          "default": false,
+          "type": "boolean"
+        },
+        "cart_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "change_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "constraints": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Limits"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "dish_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "edits": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Edit"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "expected_version": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "operation": {
+          "default": "add",
+          "enum": [
+            "add",
+            "set",
+            "remove",
+            "swap",
+            "patch",
+            "replace_cart",
+            "restrict",
+            "undo"
+          ],
+          "type": "string"
+        },
+        "proposal_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "quantity": {
+          "default": 1,
+          "maximum": 50,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "replace_dish_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "restaurant_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "safety_review": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "name": "add_to_cart",
+    "outputSchema": {
+      "$defs": {
+        "Cart": {
+          "additionalProperties": false,
+          "properties": {
+            "allocations": {
+              "default": [],
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "approximate": {
+              "type": "boolean"
+            },
+            "cart_id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "constraints": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "currency": {
+              "const": "INR",
+              "type": "string"
+            },
+            "destination": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "eta_minutes": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lines": {
+              "items": {
+                "$ref": "#/$defs/Line"
+              },
+              "type": "array"
+            },
+            "quantity": {
+              "type": "integer"
+            },
+            "restaurant": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/RestaurantInfo"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "total_paise": {
+              "type": "integer"
+            },
+            "version": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "cart_id",
+            "version",
+            "restaurant",
+            "lines",
+            "quantity",
+            "total_paise",
+            "currency",
+            "constraints",
+            "eta_minutes",
+            "destination",
+            "approximate"
+          ],
+          "title": "Cart",
+          "type": "object"
+        },
+        "Line": {
+          "additionalProperties": false,
+          "properties": {
+            "allergens": {
+              "items": {
+                "maxLength": 256,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "amount_paise": {
+              "type": "integer"
+            },
+            "eta_minutes": {
+              "type": "integer"
+            },
+            "id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "jain_friendly": {
+              "type": "boolean"
+            },
+            "name": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "prep_minutes": {
+              "type": "integer"
+            },
+            "quantity": {
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "rating": {
+              "type": "number"
+            },
+            "restaurant_id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "spice_level": {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "unit_paise": {
+              "type": "integer"
+            },
+            "veg_type": {
+              "enum": [
+                "veg",
+                "egg",
+                "nonveg"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "restaurant_id",
+            "name",
+            "veg_type",
+            "jain_friendly",
+            "spice_level",
+            "allergens",
+            "unit_paise",
+            "prep_minutes",
+            "rating",
+            "eta_minutes",
+            "quantity",
+            "amount_paise"
+          ],
+          "title": "Line",
+          "type": "object"
+        },
+        "RestaurantInfo": {
+          "additionalProperties": false,
+          "properties": {
+            "city": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "cuisine": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "is_open": {
+              "type": "boolean"
+            },
+            "lat": {
+              "type": "number"
+            },
+            "lng": {
+              "type": "number"
+            },
+            "name": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "open_hours": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "price_band": {
+              "type": "integer"
+            },
+            "rating": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "city",
+            "cuisine",
+            "lat",
+            "lng",
+            "rating",
+            "open_hours",
+            "is_open",
+            "price_band"
+          ],
+          "title": "RestaurantInfo",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "blocking_reasons": {
+          "items": {
+            "maxLength": 256,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "cart": {
+          "$ref": "#/$defs/Cart"
+        },
+        "change_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "changed": {
+          "default": false,
+          "type": "boolean"
+        },
+        "previous_orders": {
+          "default": [],
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "usual": {
+          "default": [],
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "cart",
+        "blocking_reasons"
+      ],
+      "title": "Basket",
+      "type": "object"
+    }
+  },
+  {
+    "_meta": {
+      "ui": {
+        "resourceUri": "ui://twiggy-genie/app.html"
+      }
+    },
+    "description": "Cancel an owned order before preparation begins.",
+    "inputSchema": {
+      "properties": {
+        "order_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "order_id"
+      ],
+      "type": "object"
+    },
+    "name": "cancel_order",
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "changed": {
+          "type": "boolean"
+        },
+        "order_id": {
+          "maxLength": 256,
+          "type": "string"
+        },
+        "status": {
+          "const": "CANCELLED",
+          "type": "string"
+        }
+      },
+      "required": [
+        "order_id",
+        "status",
+        "changed"
+      ],
+      "title": "Cancelled",
+      "type": "object"
+    }
+  },
+  {
+    "_meta": {
+      "ui": {
+        "resourceUri": "ui://twiggy-genie/app.html"
+      }
+    },
+    "description": "Read a restaurant's filtered menu, including its open status.",
+    "inputSchema": {
+      "$defs": {
+        "Limits": {
+          "additionalProperties": false,
+          "properties": {
+            "deliver_by": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "diet": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "veg",
+                    "jain",
+                    "eggetarian",
+                    "nonveg",
+                    "nonveg_only"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "exclude_allergens": {
+              "default": [],
+              "items": {
+                "maxLength": 256,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "max_eta_minutes": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "max_spice": {
+              "default": 5,
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "max_total": {
+              "anyOf": [
+                {
+                  "maximum": 10000000,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "min_spice": {
+              "default": 0,
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "strict_under": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          "title": "Limits",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "constraints": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Limits"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "cursor": {
+          "default": "0",
+          "pattern": "^[0-9]{1,4}$",
+          "type": "string"
+        },
+        "limit": {
+          "default": 25,
+          "maximum": 25,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "query": {
+          "default": "",
+          "type": "string"
+        },
+        "restaurant_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "restaurant_id"
+      ],
+      "type": "object"
+    },
+    "name": "get_menu",
+    "outputSchema": {
+      "$defs": {
+        "DishInfo": {
+          "additionalProperties": false,
+          "properties": {
+            "allergens": {
+              "items": {
+                "maxLength": 256,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "eta_minutes": {
+              "type": "integer"
+            },
+            "id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "jain_friendly": {
+              "type": "boolean"
+            },
+            "name": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "prep_minutes": {
+              "type": "integer"
+            },
+            "rating": {
+              "type": "number"
+            },
+            "restaurant_id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "spice_level": {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "unit_paise": {
+              "type": "integer"
+            },
+            "veg_type": {
+              "enum": [
+                "veg",
+                "egg",
+                "nonveg"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "restaurant_id",
+            "name",
+            "veg_type",
+            "jain_friendly",
+            "spice_level",
+            "allergens",
+            "unit_paise",
+            "prep_minutes",
+            "rating",
+            "eta_minutes"
+          ],
+          "title": "DishInfo",
+          "type": "object"
+        },
+        "RestaurantInfo": {
+          "additionalProperties": false,
+          "properties": {
+            "city": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "cuisine": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "is_open": {
+              "type": "boolean"
+            },
+            "lat": {
+              "type": "number"
+            },
+            "lng": {
+              "type": "number"
+            },
+            "name": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "open_hours": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "price_band": {
+              "type": "integer"
+            },
+            "rating": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "city",
+            "cuisine",
+            "lat",
+            "lng",
+            "rating",
+            "open_hours",
+            "is_open",
+            "price_band"
+          ],
+          "title": "RestaurantInfo",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "dishes": {
+          "items": {
+            "$ref": "#/$defs/DishInfo"
+          },
+          "type": "array"
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "restaurant": {
+          "$ref": "#/$defs/RestaurantInfo"
+        }
+      },
+      "required": [
+        "restaurant",
+        "dishes"
+      ],
+      "title": "MenuResult",
+      "type": "object"
+    }
+  },
+  {
+    "_meta": {
+      "ui": {
+        "resourceUri": "ui://twiggy-genie/app.html"
+      }
+    },
+    "description": "After explicit approval, submit a quote. Above INR 2000 ask again before submitting the challenge.",
+    "inputSchema": {
+      "properties": {
+        "challenge_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "confirmation_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "confirmation_id"
+      ],
+      "type": "object"
+    },
+    "name": "place_order",
+    "outputSchema": {
+      "$defs": {
+        "Cart": {
+          "additionalProperties": false,
+          "properties": {
+            "allocations": {
+              "default": [],
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "approximate": {
+              "type": "boolean"
+            },
+            "cart_id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "constraints": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "currency": {
+              "const": "INR",
+              "type": "string"
+            },
+            "destination": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "eta_minutes": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lines": {
+              "items": {
+                "$ref": "#/$defs/Line"
+              },
+              "type": "array"
+            },
+            "quantity": {
+              "type": "integer"
+            },
+            "restaurant": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/RestaurantInfo"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "total_paise": {
+              "type": "integer"
+            },
+            "version": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "cart_id",
+            "version",
+            "restaurant",
+            "lines",
+            "quantity",
+            "total_paise",
+            "currency",
+            "constraints",
+            "eta_minutes",
+            "destination",
+            "approximate"
+          ],
+          "title": "Cart",
+          "type": "object"
+        },
+        "Line": {
+          "additionalProperties": false,
+          "properties": {
+            "allergens": {
+              "items": {
+                "maxLength": 256,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "amount_paise": {
+              "type": "integer"
+            },
+            "eta_minutes": {
+              "type": "integer"
+            },
+            "id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "jain_friendly": {
+              "type": "boolean"
+            },
+            "name": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "prep_minutes": {
+              "type": "integer"
+            },
+            "quantity": {
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "rating": {
+              "type": "number"
+            },
+            "restaurant_id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "spice_level": {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "unit_paise": {
+              "type": "integer"
+            },
+            "veg_type": {
+              "enum": [
+                "veg",
+                "egg",
+                "nonveg"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "restaurant_id",
+            "name",
+            "veg_type",
+            "jain_friendly",
+            "spice_level",
+            "allergens",
+            "unit_paise",
+            "prep_minutes",
+            "rating",
+            "eta_minutes",
+            "quantity",
+            "amount_paise"
+          ],
+          "title": "Line",
+          "type": "object"
+        },
+        "RestaurantInfo": {
+          "additionalProperties": false,
+          "properties": {
+            "city": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "cuisine": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "is_open": {
+              "type": "boolean"
+            },
+            "lat": {
+              "type": "number"
+            },
+            "lng": {
+              "type": "number"
+            },
+            "name": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "open_hours": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "price_band": {
+              "type": "integer"
+            },
+            "rating": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "city",
+            "cuisine",
+            "lat",
+            "lng",
+            "rating",
+            "open_hours",
+            "is_open",
+            "price_band"
+          ],
+          "title": "RestaurantInfo",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "challenge_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "currency": {
+          "const": "INR",
+          "default": "INR",
+          "type": "string"
+        },
+        "eta_minutes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "order_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Cart"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "enum": [
+            "PLACED",
+            "SECOND_CONFIRMATION_REQUIRED"
+          ],
+          "type": "string"
+        },
+        "total_paise": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Placement",
+      "type": "object"
+    }
+  },
+  {
+    "_meta": {
+      "ui": {
+        "resourceUri": "ui://twiggy-genie/app.html"
+      }
+    },
+    "description": "Validate cart and issue a five-minute quote for review.",
+    "inputSchema": {
+      "$defs": {
+        "Limits": {
+          "additionalProperties": false,
+          "properties": {
+            "deliver_by": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "diet": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "veg",
+                    "jain",
+                    "eggetarian",
+                    "nonveg",
+                    "nonveg_only"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "exclude_allergens": {
+              "default": [],
+              "items": {
+                "maxLength": 256,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "max_eta_minutes": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "max_spice": {
+              "default": 5,
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "max_total": {
+              "anyOf": [
+                {
+                  "maximum": 10000000,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "min_spice": {
+              "default": 0,
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "strict_under": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          "title": "Limits",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "cart_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "constraints": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Limits"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expected_version": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "type": "object"
+    },
+    "name": "preview_order",
+    "outputSchema": {
+      "$defs": {
+        "Cart": {
+          "additionalProperties": false,
+          "properties": {
+            "allocations": {
+              "default": [],
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "approximate": {
+              "type": "boolean"
+            },
+            "cart_id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "constraints": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "currency": {
+              "const": "INR",
+              "type": "string"
+            },
+            "destination": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "eta_minutes": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lines": {
+              "items": {
+                "$ref": "#/$defs/Line"
+              },
+              "type": "array"
+            },
+            "quantity": {
+              "type": "integer"
+            },
+            "restaurant": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/RestaurantInfo"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "total_paise": {
+              "type": "integer"
+            },
+            "version": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "cart_id",
+            "version",
+            "restaurant",
+            "lines",
+            "quantity",
+            "total_paise",
+            "currency",
+            "constraints",
+            "eta_minutes",
+            "destination",
+            "approximate"
+          ],
+          "title": "Cart",
+          "type": "object"
+        },
+        "Line": {
+          "additionalProperties": false,
+          "properties": {
+            "allergens": {
+              "items": {
+                "maxLength": 256,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "amount_paise": {
+              "type": "integer"
+            },
+            "eta_minutes": {
+              "type": "integer"
+            },
+            "id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "jain_friendly": {
+              "type": "boolean"
+            },
+            "name": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "prep_minutes": {
+              "type": "integer"
+            },
+            "quantity": {
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "rating": {
+              "type": "number"
+            },
+            "restaurant_id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "spice_level": {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "unit_paise": {
+              "type": "integer"
+            },
+            "veg_type": {
+              "enum": [
+                "veg",
+                "egg",
+                "nonveg"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "restaurant_id",
+            "name",
+            "veg_type",
+            "jain_friendly",
+            "spice_level",
+            "allergens",
+            "unit_paise",
+            "prep_minutes",
+            "rating",
+            "eta_minutes",
+            "quantity",
+            "amount_paise"
+          ],
+          "title": "Line",
+          "type": "object"
+        },
+        "RestaurantInfo": {
+          "additionalProperties": false,
+          "properties": {
+            "city": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "cuisine": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "is_open": {
+              "type": "boolean"
+            },
+            "lat": {
+              "type": "number"
+            },
+            "lng": {
+              "type": "number"
+            },
+            "name": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "open_hours": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "price_band": {
+              "type": "integer"
+            },
+            "rating": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "city",
+            "cuisine",
+            "lat",
+            "lng",
+            "rating",
+            "open_hours",
+            "is_open",
+            "price_band"
+          ],
+          "title": "RestaurantInfo",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "confirmation_id": {
+          "maxLength": 256,
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "quote": {
+          "$ref": "#/$defs/Cart"
+        },
+        "requires_second_confirmation": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "confirmation_id",
+        "expires_at",
+        "quote",
+        "requires_second_confirmation"
+      ],
+      "title": "Reviewed",
+      "type": "object"
+    }
+  },
+  {
+    "_meta": {
+      "ui": {
+        "resourceUri": "ui://twiggy-genie/app.html"
+      }
+    },
+    "description": "Find open restaurants with eligible dishes. Prices are in paise, input budgets in rupees.",
+    "inputSchema": {
+      "$defs": {
+        "Diner": {
+          "additionalProperties": false,
+          "properties": {
+            "diet": {
+              "default": "nonveg",
+              "enum": [
+                "veg",
+                "jain",
+                "eggetarian",
+                "nonveg",
+                "nonveg_only"
+              ],
+              "type": "string"
+            },
+            "dish_id": {
+              "anyOf": [
+                {
+                  "maxLength": 128,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "exclude_allergens": {
+              "default": [],
+              "items": {
+                "maxLength": 256,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "family": {
+              "default": "",
+              "maxLength": 256,
+              "type": "string"
+            },
+            "max_total": {
+              "anyOf": [
+                {
+                  "maximum": 10000000,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "quantity": {
+              "default": 1,
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "require_type": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "veg",
+                    "egg",
+                    "nonveg"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "title": "Diner",
+          "type": "object"
+        },
+        "Limits": {
+          "additionalProperties": false,
+          "properties": {
+            "deliver_by": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "diet": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "veg",
+                    "jain",
+                    "eggetarian",
+                    "nonveg",
+                    "nonveg_only"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "exclude_allergens": {
+              "default": [],
+              "items": {
+                "maxLength": 256,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "max_eta_minutes": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "max_spice": {
+              "default": 5,
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "max_total": {
+              "anyOf": [
+                {
+                  "maximum": 10000000,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "min_spice": {
+              "default": 0,
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "strict_under": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          "title": "Limits",
+          "type": "object"
+        },
+        "MealSpec": {
+          "additionalProperties": false,
+          "properties": {
+            "distinct": {
+              "default": false,
+              "type": "boolean"
+            },
+            "max_total": {
+              "anyOf": [
+                {
+                  "maximum": 10000000,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "objective": {
+              "default": "cheapest",
+              "enum": [
+                "cheapest",
+                "fastest"
+              ],
+              "type": "string"
+            },
+            "restaurant_id": {
+              "anyOf": [
+                {
+                  "maxLength": 128,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "slots": {
+              "items": {
+                "$ref": "#/$defs/Diner"
+              },
+              "maxItems": 6,
+              "minItems": 1,
+              "type": "array"
+            }
+          },
+          "required": [
+            "slots"
+          ],
+          "title": "MealSpec",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "city": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "constraints": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Limits"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "cuisine": {
+          "default": "",
+          "type": "string"
+        },
+        "cursor": {
+          "default": "0",
+          "pattern": "^[0-9]{1,4}$",
+          "type": "string"
+        },
+        "limit": {
+          "default": 25,
+          "maximum": 25,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "match_on": {
+          "default": "auto",
+          "enum": [
+            "auto",
+            "dish",
+            "restaurant",
+            "cuisine"
+          ],
+          "type": "string"
+        },
+        "max_price": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "meal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MealSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "min_rating": {
+          "default": 0,
+          "maximum": 5,
+          "minimum": 0,
+          "type": "number"
+        },
+        "propose": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MealSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "quantity": {
+          "default": 1,
+          "maximum": 50,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "query": {
+          "default": "",
+          "type": "string"
+        },
+        "sort_by": {
+          "anyOf": [
+            {
+              "enum": [
+                "price",
+                "eta",
+                "rating"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "time_aware": {
+          "default": false,
+          "type": "boolean"
+        },
+        "veg": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "name": "search_restaurants",
+    "outputSchema": {
+      "$defs": {
+        "Cart": {
+          "additionalProperties": false,
+          "properties": {
+            "allocations": {
+              "default": [],
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "approximate": {
+              "type": "boolean"
+            },
+            "cart_id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "constraints": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "currency": {
+              "const": "INR",
+              "type": "string"
+            },
+            "destination": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "eta_minutes": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lines": {
+              "items": {
+                "$ref": "#/$defs/Line"
+              },
+              "type": "array"
+            },
+            "quantity": {
+              "type": "integer"
+            },
+            "restaurant": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/RestaurantInfo"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "total_paise": {
+              "type": "integer"
+            },
+            "version": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "cart_id",
+            "version",
+            "restaurant",
+            "lines",
+            "quantity",
+            "total_paise",
+            "currency",
+            "constraints",
+            "eta_minutes",
+            "destination",
+            "approximate"
+          ],
+          "title": "Cart",
+          "type": "object"
+        },
+        "DishInfo": {
+          "additionalProperties": false,
+          "properties": {
+            "allergens": {
+              "items": {
+                "maxLength": 256,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "eta_minutes": {
+              "type": "integer"
+            },
+            "id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "jain_friendly": {
+              "type": "boolean"
+            },
+            "name": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "prep_minutes": {
+              "type": "integer"
+            },
+            "rating": {
+              "type": "number"
+            },
+            "restaurant_id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "spice_level": {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "unit_paise": {
+              "type": "integer"
+            },
+            "veg_type": {
+              "enum": [
+                "veg",
+                "egg",
+                "nonveg"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "restaurant_id",
+            "name",
+            "veg_type",
+            "jain_friendly",
+            "spice_level",
+            "allergens",
+            "unit_paise",
+            "prep_minutes",
+            "rating",
+            "eta_minutes"
+          ],
+          "title": "DishInfo",
+          "type": "object"
+        },
+        "Line": {
+          "additionalProperties": false,
+          "properties": {
+            "allergens": {
+              "items": {
+                "maxLength": 256,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "amount_paise": {
+              "type": "integer"
+            },
+            "eta_minutes": {
+              "type": "integer"
+            },
+            "id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "jain_friendly": {
+              "type": "boolean"
+            },
+            "name": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "prep_minutes": {
+              "type": "integer"
+            },
+            "quantity": {
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "rating": {
+              "type": "number"
+            },
+            "restaurant_id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "spice_level": {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "unit_paise": {
+              "type": "integer"
+            },
+            "veg_type": {
+              "enum": [
+                "veg",
+                "egg",
+                "nonveg"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "restaurant_id",
+            "name",
+            "veg_type",
+            "jain_friendly",
+            "spice_level",
+            "allergens",
+            "unit_paise",
+            "prep_minutes",
+            "rating",
+            "eta_minutes",
+            "quantity",
+            "amount_paise"
+          ],
+          "title": "Line",
+          "type": "object"
+        },
+        "MealProposal": {
+          "additionalProperties": false,
+          "properties": {
+            "cart": {
+              "$ref": "#/$defs/Cart"
+            },
+            "expires_at": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "previous_total_paise": {
+              "type": "integer"
+            },
+            "proposal_id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "requires_switch": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "proposal_id",
+            "expires_at",
+            "previous_total_paise",
+            "cart",
+            "requires_switch"
+          ],
+          "title": "MealProposal",
+          "type": "object"
+        },
+        "RestaurantInfo": {
+          "additionalProperties": false,
+          "properties": {
+            "city": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "cuisine": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "is_open": {
+              "type": "boolean"
+            },
+            "lat": {
+              "type": "number"
+            },
+            "lng": {
+              "type": "number"
+            },
+            "name": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "open_hours": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "price_band": {
+              "type": "integer"
+            },
+            "rating": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "city",
+            "cuisine",
+            "lat",
+            "lng",
+            "rating",
+            "open_hours",
+            "is_open",
+            "price_band"
+          ],
+          "title": "RestaurantInfo",
+          "type": "object"
+        },
+        "RestaurantMatch": {
+          "additionalProperties": false,
+          "properties": {
+            "city": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "cuisine": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "dishes": {
+              "items": {
+                "$ref": "#/$defs/DishInfo"
+              },
+              "type": "array"
+            },
+            "id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "is_open": {
+              "type": "boolean"
+            },
+            "lat": {
+              "type": "number"
+            },
+            "lng": {
+              "type": "number"
+            },
+            "name": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "open_hours": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "price_band": {
+              "type": "integer"
+            },
+            "rating": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "city",
+            "cuisine",
+            "lat",
+            "lng",
+            "rating",
+            "open_hours",
+            "is_open",
+            "price_band",
+            "dishes"
+          ],
+          "title": "RestaurantMatch",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "empty_reason": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "exhaustive": {
+          "default": true,
+          "type": "boolean"
+        },
+        "meal_period": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "proposals": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/MealProposal"
+          },
+          "type": "array"
+        },
+        "recommendations": {
+          "default": [],
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "restaurants": {
+          "items": {
+            "$ref": "#/$defs/RestaurantMatch"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "restaurants"
+      ],
+      "title": "Matches",
+      "type": "object"
+    }
+  },
+  {
+    "_meta": {
+      "ui": {
+        "resourceUri": "ui://twiggy-genie/app.html"
+      }
+    },
+    "description": "Track one owned order by order ID or confirmation ID.",
+    "inputSchema": {
+      "properties": {
+        "confirmation_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "order_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "type": "object"
+    },
+    "name": "track_order",
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "const": "INR",
+          "default": "INR",
+          "type": "string"
+        },
+        "eta_minutes": {
+          "type": "integer"
+        },
+        "order_id": {
+          "maxLength": 256,
+          "type": "string"
+        },
+        "status": {
+          "maxLength": 256,
+          "type": "string"
+        },
+        "timeline": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "total_paise": {
+          "type": "integer"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "total_paise",
+        "order_id",
+        "status",
+        "timeline",
+        "eta_minutes",
+        "updated_at"
+      ],
+      "title": "Tracking",
+      "type": "object"
+    }
+  },
+  {
+    "_meta": {
+      "ui": {
+        "resourceUri": "ui://twiggy-genie/app.html"
+      }
+    },
+    "description": "Refresh cart version, items, totals and blocking reasons.",
+    "inputSchema": {
+      "properties": {
+        "include_usual": {
+          "default": false,
+          "type": "boolean"
+        },
+        "previous_weekday": {
+          "anyOf": [
+            {
+              "maximum": 6,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "type": "object"
+    },
+    "name": "view_cart",
+    "outputSchema": {
+      "$defs": {
+        "Cart": {
+          "additionalProperties": false,
+          "properties": {
+            "allocations": {
+              "default": [],
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "approximate": {
+              "type": "boolean"
+            },
+            "cart_id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "constraints": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "currency": {
+              "const": "INR",
+              "type": "string"
+            },
+            "destination": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "eta_minutes": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lines": {
+              "items": {
+                "$ref": "#/$defs/Line"
+              },
+              "type": "array"
+            },
+            "quantity": {
+              "type": "integer"
+            },
+            "restaurant": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/RestaurantInfo"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "total_paise": {
+              "type": "integer"
+            },
+            "version": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "cart_id",
+            "version",
+            "restaurant",
+            "lines",
+            "quantity",
+            "total_paise",
+            "currency",
+            "constraints",
+            "eta_minutes",
+            "destination",
+            "approximate"
+          ],
+          "title": "Cart",
+          "type": "object"
+        },
+        "Line": {
+          "additionalProperties": false,
+          "properties": {
+            "allergens": {
+              "items": {
+                "maxLength": 256,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "amount_paise": {
+              "type": "integer"
+            },
+            "eta_minutes": {
+              "type": "integer"
+            },
+            "id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "jain_friendly": {
+              "type": "boolean"
+            },
+            "name": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "prep_minutes": {
+              "type": "integer"
+            },
+            "quantity": {
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "rating": {
+              "type": "number"
+            },
+            "restaurant_id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "spice_level": {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "unit_paise": {
+              "type": "integer"
+            },
+            "veg_type": {
+              "enum": [
+                "veg",
+                "egg",
+                "nonveg"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "restaurant_id",
+            "name",
+            "veg_type",
+            "jain_friendly",
+            "spice_level",
+            "allergens",
+            "unit_paise",
+            "prep_minutes",
+            "rating",
+            "eta_minutes",
+            "quantity",
+            "amount_paise"
+          ],
+          "title": "Line",
+          "type": "object"
+        },
+        "RestaurantInfo": {
+          "additionalProperties": false,
+          "properties": {
+            "city": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "cuisine": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "id": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "is_open": {
+              "type": "boolean"
+            },
+            "lat": {
+              "type": "number"
+            },
+            "lng": {
+              "type": "number"
+            },
+            "name": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "open_hours": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "price_band": {
+              "type": "integer"
+            },
+            "rating": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "city",
+            "cuisine",
+            "lat",
+            "lng",
+            "rating",
+            "open_hours",
+            "is_open",
+            "price_band"
+          ],
+          "title": "RestaurantInfo",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "blocking_reasons": {
+          "items": {
+            "maxLength": 256,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "cart": {
+          "$ref": "#/$defs/Cart"
+        },
+        "change_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "changed": {
+          "default": false,
+          "type": "boolean"
+        },
+        "previous_orders": {
+          "default": [],
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "usual": {
+          "default": [],
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "cart",
+        "blocking_reasons"
+      ],
+      "title": "Basket",
+      "type": "object"
+    }
+  }
+]

@@ -1,0 +1,16 @@
+.env*
+.git
+.venv
+.local
+web/node_modules
+web/dist
+web/.env*
+web/playwright-report
+web/test-results
+**/__pycache__
+**/*.py[cod]
+**/.DS_Store
+**/*.sqlite*
+**/*.embedding_cache.sqlite*
+.pytest_cache
+.ruff_cache
